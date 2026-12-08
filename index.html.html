@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menimbang Bayi dan Balita Secara Berkala — Promkes FIK UMKT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & BASE STYLES
+       ===================================================================== */
+    :root {
+      --hero-top: #831843;
+      --hero-mid: #be185d;
+      --hero-bot: #ec4899;
+      --navy-ink: #831843;
+      --amber-btn: #f9a8d4;
+      --amber-btn-hover: #f472b6;
+      --amber-line: #fbcfe8;
+      --charcoal-ink: #4a0d26;
+      --surface-bg: #fdf2f8;
+      --card-bg: #ffffff;
+      --border-soft: #f5d0fe;
+      --text-main: #2a0d1b;
+      --text-muted: #703b54;
+      --teal-accent: #db2777;
+      --blue-soft: #fce7f3;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      margin-top: 0;
+    }
+
+    /* =====================================================================
+       1. STICKY TOP HEADER BAR
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #db2777, #831843);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(131, 24, 67, 0.24);
+    }
+
+    .brand-text-wrap {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy-ink);
+      line-height: 1.2;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #db2777;
+      line-height: 1.25;
+      margin: 2px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hamburger-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--navy-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hamburger-btn:hover,
+    .hamburger-btn:focus-visible {
+      background: #fce7f3;
+      border-color: #f9a8d4;
+      outline: none;
+    }
+
+    /* =====================================================================
+       SLIDE-OVER NAVIGATION DRAWER
+       ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 7, 29, 0.48);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      background: #ffffff;
+      z-index: 80;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(131, 24, 67, 0.2);
+    }
+
+    .nav-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      background: linear-gradient(135deg, var(--hero-top), var(--hero-bot));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-links {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-link:hover {
+      background: var(--blue-soft);
+      color: var(--navy-ink);
+    }
+
+    .drawer-footer {
+      padding: 14px 20px;
+      border-top: 1px solid #fbcfe8;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       2, 3 & 4. HERO SECTION, LECTURER, VERTICAL AUTHORS & CTA BUTTONS
+       ===================================================================== */
+    .hero-section {
+      background:
+        radial-gradient(circle at 50% 12%, rgba(251, 207, 232, 0.28), transparent 55%),
+        linear-gradient(180deg, var(--hero-top) 0%, var(--hero-mid) 52%, var(--hero-bot) 100%);
+      color: #ffffff;
+      padding: 32px 18px 44px;
+    }
+
+    .hero-container {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff1f2;
+      margin-bottom: 24px;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.05rem, 6.2vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin: 0 0 18px;
+    }
+
+    .underlined-phrase {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .underlined-phrase::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: 2px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--amber-line);
+      z-index: -1;
+    }
+
+    .hero-description {
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.94);
+      margin: 0 0 26px;
+      max-width: 500px;
+    }
+
+    .lecturer-card {
+      width: 100%;
+      background: rgba(80, 7, 36, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 10px 24px rgba(80, 7, 36, 0.26);
+    }
+
+    .lecturer-badge-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(131, 24, 67, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lecturer-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fbcfe8;
+      margin: 0 0 4px;
+    }
+
+    .lecturer-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .hero-authors-card {
+      width: 100%;
+      background: rgba(80, 7, 36, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 10px 24px rgba(80, 7, 36, 0.26);
+      text-align: left;
+    }
+
+    .hero-authors-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fce7f3;
+      margin: 0 0 10px;
+      text-align: center;
+    }
+
+    .hero-authors-list {
+      list-style: decimal;
+      margin: 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .hero-authors-list li {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .hero-author-nim {
+      font-weight: 500;
+      color: #fbcfe8;
+    }
+
+    .cta-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn-cta-white {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--navy-ink);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(80, 7, 36, 0.22);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-cta-white:hover {
+      background: #fdf2f8;
+      transform: translateY(-1px);
+    }
+
+    .btn-cta-amber {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: var(--amber-btn);
+      color: var(--charcoal-ink);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(80, 7, 36, 0.24);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-cta-amber:hover {
+      background: var(--amber-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       MAIN CONTENT CONTAINER & GENERAL CARDS
+       ===================================================================== */
+    .main-content {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .edu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 16px rgba(190, 24, 93, 0.06);
+    }
+
+    @media (min-width: 640px) {
+      .hero-section {
+        padding: 44px 24px 56px;
+      }
+      .edu-card {
+        padding: 28px 28px;
+      }
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--navy-ink);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.32rem, 3.5vw, 1.7rem);
+      font-weight: 800;
+      color: var(--navy-ink);
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 0 0 18px;
+    }
+
+    /* =====================================================================
+       5. KATA PENGANTAR CARD
+       ===================================================================== */
+    .kata-pengantar-card {
+      background: linear-gradient(180deg, #fff5fa 0%, #fce7f3 100%);
+      border: 1px solid #f9a8d4;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 22px rgba(190, 24, 93, 0.09);
+    }
+
+    @media (min-width: 640px) {
+      .kata-pengantar-card {
+        padding: 28px 28px;
+      }
+    }
+
+    .kp-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kp-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .kp-quote-mark {
+      font-family: Georgia, serif;
+      font-size: 2.2rem;
+      line-height: 0.85;
+      color: #f472b6;
+      font-weight: 700;
+      user-select: none;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .kp-heading {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy-ink);
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .kp-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #f5d0fe;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #6b2149;
+      line-height: 1.25;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(190, 24, 93, 0.06);
+    }
+
+    .kp-body-text p {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .kp-body-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .kp-footer-meta {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #f5d0fe;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .kp-author-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kp-year-label {
+      color: var(--navy-ink);
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       6. LATAR BELAKANG PENYULUHAN SECTION
+       ===================================================================== */
+    .latar-belakang-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 16px rgba(190, 24, 93, 0.06);
+    }
+
+    @media (min-width: 640px) {
+      .latar-belakang-card {
+        padding: 26px 28px;
+      }
+    }
+
+    .lb-header-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .lb-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #be185d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lb-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-ink);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .lb-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+      line-height: 1.35;
+    }
+
+    .lb-body p {
+      margin: 0 0 12px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .lb-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       7 & 8. IDENTITAS RINGKAS, TUJUAN & MATERI LENGKAP
+       ===================================================================== */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .meta-item {
+      background: #fff7fb;
+      border: 1px solid #f5d0fe;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .meta-item.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #db2777;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .goal-box-general {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border: 1px solid #f9a8d4;
+      border-left: 5px solid var(--navy-ink);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .goal-box-general h3 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--navy-ink);
+      margin-bottom: 6px;
+    }
+
+    .goal-box-general p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .numbered-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .numbered-list li {
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    .topic-block {
+      padding: 16px;
+      border-radius: 14px;
+      background: #fff7fb;
+      border: 1px solid #f5d0fe;
+      margin-bottom: 14px;
+    }
+
+    .topic-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .topic-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--navy-ink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: var(--navy-ink);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .sub-point-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sub-point-list li {
+      font-size: 0.91rem;
+      color: var(--text-main);
+    }
+
+    /* =====================================================================
+       9 INTERACTIVE DACIN STEPS
+       ===================================================================== */
+    .dacin-controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .dacin-progress-pill {
+      background: var(--blue-soft);
+      color: var(--navy-ink);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .dacin-step-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .dacin-step-pills {
+        grid-template-columns: repeat(9, 1fr);
+      }
+    }
+
+    .dacin-pill-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid #f5d0fe;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dacin-pill-btn:hover {
+      border-color: var(--navy-ink);
+      background: #fdf2f8;
+    }
+
+    .dacin-pill-btn.active {
+      background: var(--navy-ink);
+      border-color: var(--navy-ink);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(131, 24, 67, 0.25);
+    }
+
+    .dacin-spotlight {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border: 1px solid #f9a8d4;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .dacin-spotlight-step {
+      display: inline-block;
+      background: var(--teal-accent);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .dacin-spotlight h4 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--navy-ink);
+      margin-bottom: 6px;
+    }
+
+    .dacin-spotlight p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .dacin-nav-row {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .btn-step {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #f5d0fe;
+      background: #ffffff;
+      color: var(--navy-ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-step.primary {
+      background: var(--navy-ink);
+      border-color: var(--navy-ink);
+      color: #ffffff;
+    }
+
+    .dacin-all-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .dacin-all-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dacin-summary-item {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #f5d0fe;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .dacin-summary-item.is-current {
+      border-color: var(--navy-ink);
+      background: #fdf2f8;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       LAMPIRAN MEDIA BANNER
+       ===================================================================== */
+    .banner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .banner-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .banner-box {
+      background: #fff7fb;
+      border: 1px solid #f5d0fe;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .banner-box h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy-ink);
+      margin: 0 0 6px;
+    }
+
+    .banner-box p,
+    .banner-box ul {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .banner-box ul {
+      padding-left: 18px;
+    }
+
+    /* =====================================================================
+       INTERACTIVE QUIZ SECTION
+       ===================================================================== */
+    .quiz-card-item {
+      background: #fff7fb;
+      border: 1px solid #f5d0fe;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q-text {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin: 0 0 10px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #f5d0fe;
+      font-size: 0.89rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .quiz-option-label:hover {
+      border-color: var(--navy-ink);
+      background: #fdf2f8;
+    }
+
+    .quiz-option-label input {
+      margin-top: 2px;
+      accent-color: var(--navy-ink);
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-feedback.correct {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .quiz-feedback.incorrect {
+      background: #fce7f3;
+      border: 1px solid #f472b6;
+      color: #831843;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-quiz-submit {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--navy-ink);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-quiz-reset {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid #f5d0fe;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .quiz-score-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border: 1px solid #f9a8d4;
+      display: none;
+    }
+
+    .quiz-score-box.is-visible {
+      display: block;
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      background: #500724;
+      color: #fce7f3;
+      padding: 24px 18px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .site-footer p {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. STICKY HEADER WITH BABY + SCALE LOGO & DRAWER TRIGGER
+       ===================================================================== -->
+  <header class="top-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand-group" aria-label="Beranda Menimbang Bayi dan Balita">
+        <div class="brand-icon-box" aria-hidden="true">
+          <!-- Custom Baby & Weighing Scale SVG Logo -->
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="8.5" r="3.4" fill="#ffffff" />
+            <path d="M13 15.2C13 13.1 15.1 12 18 12C20.9 12 23 13.1 23 15.2H13Z" fill="#fbcfe8" />
+            <path d="M7.5 18.2C7.5 21.4 12.2 23.3 18 23.3C23.8 23.3 28.5 21.4 28.5 18.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M18 23.3V26.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="10" y="26.2" width="16" height="5.6" rx="2.4" fill="#fbcfe8" />
+            <circle cx="18" cy="29" r="1.4" fill="#831843" />
+          </svg>
+        </div>
+        <div class="brand-text-wrap">
+          <div class="brand-title">Menimbang Bayi &amp; Balita</div>
+          <div class="brand-subtitle">Promkes UMKT • Kelompok 14</div>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="hamburger-btn"
+        id="hamburgerBtn"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="navDrawer"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide-Over Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Menu Navigasi Bagian">
+    <div class="drawer-header">
+      <div>
+        <div style="font-weight: 800; font-size: 0.98rem;">Navigasi Edukasi</div>
+        <div style="font-size: 0.76rem; opacity: 0.88;">SAP Kelompok 14 • FIK UMKT</div>
+      </div>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Tutup menu navigasi">&times;</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#top" class="drawer-link" onclick="closeDrawer()"><span>Beranda</span><span>&rsaquo;</span></a>
+      <a href="#kata-pengantar" class="drawer-link" onclick="closeDrawer()"><span>Kata Pengantar</span><span>&rsaquo;</span></a>
+      <a href="#latar-belakang" class="drawer-link" onclick="closeDrawer()"><span>Latar Belakang Penyuluhan</span><span>&rsaquo;</span></a>
+      <a href="#identitas-tujuan" class="drawer-link" onclick="closeDrawer()"><span>Identitas &amp; Tujuan</span><span>&rsaquo;</span></a>
+      <a href="#materi-edukasi" class="drawer-link" onclick="closeDrawer()"><span>Materi Lengkap</span><span>&rsaquo;</span></a>
+      <a href="#langkah-dacin" class="drawer-link" onclick="closeDrawer()"><span>9 Langkah Dacin</span><span>&rsaquo;</span></a>
+      <a href="#lampiran-banner" class="drawer-link" onclick="closeDrawer()"><span>Lampiran Media / Banner</span><span>&rsaquo;</span></a>
+      <a href="#kuis-edukatif" class="drawer-link" onclick="closeDrawer()"><span>Mainkan Kuis Edukatif</span><span>&rsaquo;</span></a>
+    </nav>
+    <div class="drawer-footer">
+      Prodi D III Keperawatan • FIK UMKT • T.A. 2025/2026
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       2, 3 & 4. HERO SECTION, LECTURER, VERTICAL AUTHORS & STACKED CTAs
+       ===================================================================== -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-pill">
+        <span aria-hidden="true">🎓</span>
+        <span>SAP Promosi Kesehatan &bull; Prodi D III Keperawatan FIK UMKT</span>
+      </div>
+
+      <h1 class="hero-headline">
+        <span class="underlined-phrase">Menimbang Bayi</span> dan Balita Secara Berkala
+      </h1>
+
+      <p class="hero-description">
+        Satuan Acara Penyuluhan (SAP) Mata Kuliah Promosi Kesehatan — Program Studi D III Keperawatan, Fakultas Ilmu Keperawatan (FIK), Universitas Muhammadiyah Kalimantan Timur (Tahun Ajaran 2025/2026).
+      </p>
+
+      <div class="lecturer-card">
+        <div class="lecturer-badge-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="9" r="4" fill="#fbcfe8" />
+            <path d="M9.5 19.5C9.5 16.6 11.5 15 14 15C16.5 15 18.5 16.6 18.5 19.5V21.5H9.5V19.5Z" fill="#fbcfe8" />
+            <circle cx="14" cy="19.5" r="1.4" fill="#831843" />
+          </svg>
+        </div>
+        <div class="lecturer-label">DOSEN PENGAMPU MATA KULIAH</div>
+        <div class="lecturer-name">Ns. Faried Rahman Hidayat, S.Kep., M.Kes.</div>
+      </div>
+
+      <div class="hero-authors-card" aria-label="Tim Penyusun SAP">
+        <div class="hero-authors-label">TIM PENYUSUN SAP</div>
+        <ol class="hero-authors-list">
+          <li>Andi Dian Fadillah <span class="hero-author-nim">(2511102416028)</span></li>
+          <li>Najwa Nurazzahra <span class="hero-author-nim">(2511102416053)</span></li>
+          <li>Maulida Masrurah <span class="hero-author-nim">(2511102416087)</span></li>
+        </ol>
+      </div>
+
+      <div class="cta-stack">
+        <a href="#materi-edukasi" class="btn-cta-white">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 5c-1.8-1.2-4.4-1.8-7.5-1.5A1.5 1.5 0 0 0 3 5v12.5a1.5 1.5 0 0 0 1.6 1.5c2.8-.2 5.2.3 6.9 1.4.3.2.7.2 1 0 1.7-1.1 4.1-1.6 6.9-1.4A1.5 1.5 0 0 0 21 17.5V5a1.5 1.5 0 0 0-1.5-1.5C16.4 3.2 13.8 3.8 12 5Z" />
+          </svg>
+          <span>Pelajari Materi</span>
+        </a>
+
+        <a href="#kuis-edukatif" class="btn-cta-amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 6a5 5 0 0 0-5 5v4a3.5 3.5 0 0 0 6.5 1.9L10.2 15h3.6l1.7 1.9A3.5 3.5 0 0 0 22 15v-4a5 5 0 0 0-5-5H7Zm1.5 3.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm7.5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM7 12h2v2H7v-2Zm8.5-1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
+          </svg>
+          <span>Mainkan Kuis Edukatif</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN EDUCATIONAL CONTENT FLOW
+       ===================================================================== -->
+  <main class="main-content">
+
+    <!-- 5. KATA PENGANTAR -->
+    <section class="kata-pengantar-card" id="kata-pengantar" aria-label="Kata Pengantar">
+      <div class="kp-top-row">
+        <div class="kp-title-group">
+          <span class="kp-quote-mark" aria-hidden="true">&ldquo;</span>
+          <h2 class="kp-heading">Kata<br />Pengantar</h2>
+        </div>
+
+        <div class="kp-date-pill" aria-label="Tanggal Samarinda, 9 Sept 2026">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Samarinda, 9 Sept<br />2026</span>
+        </div>
+      </div>
+
+      <div class="kp-body-text">
+        <p>
+          Puji syukur kami panjatkan kehadirat Allah SWT yang telah melimpahkan rahmat dan hidayah-Nya sehingga kami dapat menyelesaikan tugas <strong>SAP (Satuan Acara Penyuluhan)</strong> mata kuliah Promosi Kesehatan dengan judul <em>&ldquo;Menimbang Bayi dan Balita Secara Berkala&rdquo;</em>.
+        </p>
+        <p>
+          Terima kasih kami ucapkan kepada <strong>Ns. Faried Rahman Hidayat, S.Kep., M.Kes.</strong> selaku dosen pengampu mata kuliah Promosi Kesehatan serta rekan-rekan yang telah membantu penyusunan tugas ini.
+        </p>
+      </div>
+
+      <div class="kp-footer-meta">
+        <span class="kp-author-label">Penulis: Kelompok 14 Keperawatan</span>
+        <span class="kp-year-label">UMKT 2025/2026</span>
+      </div>
+    </section>
+
+    <!-- 6. LATAR BELAKANG PENYULUHAN -->
+    <section class="latar-belakang-card" id="latar-belakang" aria-label="Latar Belakang Penyuluhan">
+      <div class="lb-header-row">
+        <span class="lb-icon-circle" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+        </span>
+        <div>
+          <h2 class="lb-title">Latar Belakang Penyuluhan</h2>
+          <p class="lb-subtitle">Urgensi Pemantauan Pertumbuhan Bayi &amp; Balita serta Pencegahan Masalah Gizi / Stunting</p>
+        </div>
+      </div>
+
+      <div class="lb-body">
+        <p>
+          Pemantauan pertumbuhan bayi dan balita usia <strong>0-59 bulan</strong> secara rutin setiap bulan merupakan langkah strategis dalam menjaga kesehatan anak dan mencegah masalah gizi sejak dini. Melalui penimbangan menggunakan alat ukur terkalibrasi—seperti timbangan digital, dacin, atau timbangan bayi—perubahan berat badan anak dapat dipantau secara berkesinambungan pada grafik Buku KIA atau Kartu Menuju Sehat (KMS).
+        </p>
+        <p>
+          Ketidakteraturan penimbangan dapat menyebabkan gangguan pertumbuhan (<em>growth faltering</em>), gizi kurang, gizi buruk, maupun risiko <em>stunting</em> tidak terdeteksi sejak awal. Oleh karena itu, edukasi kepada ibu dan keluarga sangat penting agar peran aktif pemantauan di Posyandu atau fasilitas kesehatan dapat berjalan konsisten serta mendukung ketepatan pola asuh dan asupan nutrisi anak.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7 & 8A. IDENTITAS RINGKAS & TUJUAN PENYULUHAN -->
+    <section class="edu-card" id="identitas-tujuan">
+      <span class="section-tag">Identitas &amp; Tujuan</span>
+      <h2 class="section-heading">Identitas Penyuluhan &amp; Tujuan Kegiatan</h2>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Topik</span>
+          <span class="meta-value">Menimbang Bayi dan Balita Secara Berkala</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Sasaran</span>
+          <span class="meta-value">Ibu-ibu</span>
+        </div>
+        <div class="meta-item full-span">
+          <span class="meta-label">Sub Pokok</span>
+          <span class="meta-value">Pentingnya Pemantauan Pertumbuhan Bayi dan Balita Melalui Penimbangan Rutin di Posyandu/Fasilitas Kesehatan</span>
+        </div>
+        <div class="meta-item full-span">
+          <span class="meta-label">Tempat</span>
+          <span class="meta-value">Posyandu / Puskesmas</span>
+        </div>
+      </div>
+
+      <div class="goal-box-general">
+        <h3>A.1. Tujuan Umum</h3>
+        <p>
+          Setelah mengikuti penyuluhan, ibu diharapkan mampu memahami pentingnya menimbang bayi dan balita secara berkala serta berperan aktif dalam melakukan pemantauan pertumbuhan anak.
+        </p>
+      </div>
+
+      <ol class="numbered-list">
+        <li>Menjelaskan pengertian penimbangan bayi dan balita.</li>
+        <li>Menjelaskan tujuan penimbangan bayi dan balita secara berkala.</li>
+        <li>Menyebutkan manfaat penimbangan bayi dan balita.</li>
+        <li>Mengetahui waktu/frekuensi penimbangan bayi dan balita.</li>
+        <li>Menjelaskan langkah-langkah menimbang bayi dan balita dengan benar.</li>
+        <li>Menjelaskan pentingnya mencatat hasil penimbangan pada Buku KIA/KMS.</li>
+        <li>Mengetahui hal yang perlu dilakukan apabila berat badan anak tidak naik atau mengalami penurunan.</li>
+        <li>Meningkatkan kesadaran ibu untuk membawa anak ke Posyandu atau fasilitas pelayanan kesehatan secara rutin.</li>
+      </ol>
+    </section>
+
+    <!-- 8B. MATERI LENGKAP (A - F) -->
+    <section class="edu-card" id="materi-edukasi">
+      <span class="section-tag">Materi Penyuluhan</span>
+      <h2 class="section-heading">Materi Lengkap: Menimbang Bayi dan Balita Secara Berkala</h2>
+      <p class="section-intro">
+        Uraian materi lengkap dari Lampiran Materi SAP Kelompok 14.
+      </p>
+
+      <!-- A. Pengertian -->
+      <div class="topic-block">
+        <h3 class="topic-title"><span class="topic-badge">A</span> Pengertian</h3>
+        <p style="margin: 0; font-size: 0.93rem;">
+          Menimbang bayi dan balita secara berkala merupakan kegiatan mengukur berat badan anak usia <strong>0-59 bulan</strong> secara rutin setiap bulan menggunakan alat ukur terkalibrasi, seperti timbangan digital, dacin, atau timbangan bayi, baik di Posyandu maupun fasilitas kesehatan lainnya. Dari sudut pandang medis dan kesehatan masyarakat, langkah ini tidak sekadar mencatat angka, melainkan sarana penting untuk memantau pertumbuhan sekaligus mendeteksi gangguan gizi secara dini melalui grafik pada Buku KIA atau Kartu Menuju Sehat (KMS).
+        </p>
+      </div>
+
+      <!-- B. Tujuan Penimbangan -->
+      <div class="topic-block">
+        <h3 class="topic-title"><span class="topic-badge">B</span> Tujuan Penimbangan</h3>
+        <ol class="sub-point-list">
+          <li><strong>Memantau Pertumbuhan Anak secara Berkesinambungan:</strong> Mengetahui perubahan dan tren kenaikan berat badan anak usia 0-59 bulan dari bulan ke bulan sesuai dengan kurva pertumbuhan standar.</li>
+          <li><strong>Mendeteksi Dini Gangguan Pertumbuhan dan Masalah Gizi:</strong> Menemukan indikasi awal kegagalan pertumbuhan (<em>growth faltering</em>), gizi kurang, gizi buruk, maupun risiko stunting sebelum kondisi menjadi lebih parah.</li>
+          <li><strong>Menilai Efektivitas Pola Asuh dan Asupan Nutrisi:</strong> Memastikan bahwa asupan ASI eksklusif, MPASI, maupun pola makan harian anak telah mencukupi kebutuhan gizi harian anak.</li>
+          <li><strong>Menjadi Dasar Konseling dan Edukasi Kesehatan:</strong> Memberikan landasan data yang akurat bagi petugas kesehatan atau kader Posyandu untuk memberikan edukasi dan bimbingan gizi yang tepat kepada orang tua.</li>
+          <li><strong>Menentukan Tindak Lanjut dan Rujukan Medis Tepat Waktu:</strong> Memfasilitasi tindakan intervensi gizi atau rujukan medis ke fasilitas kesehatan yang lebih tinggi apabila ditemukan masalah pertumbuhan atau infeksi berulang pada anak.</li>
+        </ol>
+      </div>
+
+      <!-- C. Manfaat Penimbangan -->
+      <div class="topic-block">
+        <h3 class="topic-title"><span class="topic-badge">C</span> Manfaat Penimbangan</h3>
+        <ol class="sub-point-list">
+          <li><strong>Pertumbuhan Anak Dapat Dipantau Secara Konsisten:</strong> Perkembangan berat badan anak dari bulan ke bulan dapat terekam dengan jelas pada kurva pertumbuhan (KMS/Buku KIA) untuk memastikan anak tumbuh optimal.</li>
+          <li><strong>Deteksi Dini Masalah Pertumbuhan dan Gizi:</strong> Memudahkan petugas kesehatan dan orang tua untuk mengetahui secara awal apabila terdapat gangguan pertumbuhan (<em>growth faltering</em>), gizi kurang, gizi buruk, atau risiko stunting.</li>
+          <li><strong>Mencegah Keterlambatan Penanganan Medis:</strong> Anak yang mengalami penurunan atau ketidaknaikan berat badan dapat segera memperoleh rujukan, pemeriksaan medis, atau intervensi gizi sebelum kondisi memburuk.</li>
+          <li><strong>Sarana Informasi dan Edukasi Bagi Orang Tua:</strong> Orang tua mendapatkan pemahaman mendalam serta panduan langsung dari kader atau tenaga kesehatan mengenai kondisi kesehatan, pola makan (PMBA), dan pola asuh anak.</li>
+          <li><strong>Memantau Status Kesehatan dan Efektivitas Pemberian Makanan:</strong> Membantu menilai apakah asupan nutrisi harian (ASI eksklusif maupun MPASI) yang diberikan orang tua sudah sesuai dengan kebutuhan tumbuh kembang anak.</li>
+        </ol>
+      </div>
+
+      <!-- D. Faktor Pentingnya -->
+      <div class="topic-block">
+        <h3 class="topic-title"><span class="topic-badge">D</span> Faktor Pentingnya</h3>
+        <ol class="sub-point-list">
+          <li><strong>Tingkat Pendidikan Ibu:</strong> Pendidikan meningkatkan kemampuan ibu dalam menyerap, memahami, dan mempraktikkan informasi kesehatan. Ibu dengan tingkat pendidikan yang memadai cenderung lebih tanggap terhadap perubahan serta lebih mudah memahami pentingnya pemantauan tumbuh kembang anak secara berkala.</li>
+          <li><strong>Usia/Umur:</strong> Usia anak (0-12 bulan, 1-3 tahun, dan 3-5 tahun) merupakan periode kritis pertumbuhan. Seiring bertambahnya usia ibu, pengalaman yang diperoleh juga makin meningkat, yang berpengaruh pada pemahaman pentingnya asupan gizi dan penimbangan rutin.</li>
+          <li><strong>Pekerjaan dan Status Ekonomi Keluarga:</strong> Pekerjaan dan pendapatan keluarga menunjang pemenuhan kebutuhan primer maupun sekunder anak, termasuk asupan makanan bergizi tinggi. Kondisi ekonomi yang memadai mendukung orang tua dalam memberikan perhatian penuh pada tumbuh kembang balita.</li>
+          <li><strong>Paritas (Jumlah Anak dan Jarak Kelahiran):</strong> Pengalaman ibu dari kehamilan dan pengasuhan sebelumnya memengaruhi perilakunya. Jumlah anak yang terlalu banyak atau jarak kelahiran yang terlalu dekat dapat memengaruhi pembagian perhatian, asupan gizi, serta keteraturan ibu dalam membawa anak ke tempat penimbangan.</li>
+          <li><strong>Sumber Informasi dan Peran Petugas Kesehatan/Kader:</strong> Informasi dari keluarga, media massa, serta penyuluhan langsung dari kader Posyandu maupun tenaga kesehatan memegang peranan besar dalam meningkatkan pengetahuan dan motivasi ibu untuk rutin menimbang balitanya.</li>
+        </ol>
+      </div>
+
+      <!-- E. Kapan Waktu Penimbangan -->
+      <div class="topic-block">
+        <h3 class="topic-title"><span class="topic-badge">E</span> Kapan Waktu Penimbangan</h3>
+        <p style="margin: 0; font-size: 0.93rem;">
+          Bayi dan balita dianjurkan untuk dipantau pertumbuhannya secara rutin <strong>setiap bulan (1 bulan sekali)</strong> melalui Posyandu atau fasilitas pelayanan kesehatan sesuai jadwal yang tersedia. Pemantauan secara rutin ini dilakukan sejak bayi baru lahir hingga berusia <strong>59 bulan (5 tahun)</strong> untuk memastikan kurva pertumbuhan anak pada Buku KIA/KMS tetap berada pada jalur yang normal.
+        </p>
+      </div>
+
+      <!-- F. Cara Menimbang Bayi dan Balita (Langkah-Langkah Dasar) -->
+      <div class="topic-block">
+        <h3 class="topic-title"><span class="topic-badge">F</span> Cara Menimbang Bayi dan Balita — Langkah-Langkah Dasar</h3>
+        <ol class="sub-point-list">
+          <li>Pastikan timbangan berada pada tempat yang datar dan aman.</li>
+          <li>Pastikan timbangan dalam kondisi baik dan menunjukkan angka nol sebelum digunakan.</li>
+          <li>Gunakan jenis timbangan yang sesuai dengan usia dan ukuran anak.</li>
+          <li>Pakaian atau benda yang dapat memengaruhi hasil penimbangan diminimalkan (lepaskan topi, sepatu, kaus kaki, popok tebal, atau jaket).</li>
+          <li>Letakkan bayi atau minta balita berdiri pada alat timbang dengan posisi aman.</li>
+          <li>Tunggu sampai angka atau jarum berat badan terbaca dengan stabil.</li>
+          <li>Catat hasil penimbangan dengan benar.</li>
+          <li>Bandingkan dan pantau hasil penimbangan dengan hasil sebelumnya pada Buku KIA/KMS.</li>
+          <li>Konsultasikan kepada kader atau tenaga kesehatan apabila terdapat masalah pertumbuhan.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8C. 9 LANGKAH PENGGUNAAN DACIN INTERAKTIF -->
+    <section class="edu-card" id="langkah-dacin">
+      <span class="section-tag">Simulasi Prosedur</span>
+      <div class="dacin-controls-top">
+        <h2 class="section-heading" style="margin: 0;">9 Langkah Penimbangan Balita Menggunakan Dacin</h2>
+        <span class="dacin-progress-pill" id="dacinProgressLabel">Langkah 1 dari 9</span>
+      </div>
+      <p class="section-intro">
+        Klik nomor langkah atau tombol navigasi untuk mempelajari sembilan (9) langkah penimbangan balita menggunakan dacin secara berurutan.
+      </p>
+
+      <div class="dacin-step-pills" id="dacinStepPills"></div>
+      <div class="dacin-spotlight" id="dacinSpotlight"></div>
+
+      <div class="dacin-nav-row">
+        <button type="button" class="btn-step" id="dacinPrevBtn">&larr; Sebelumnya</button>
+        <button type="button" class="btn-step primary" id="dacinNextBtn">Berikutnya &rarr;</button>
+      </div>
+
+      <div class="dacin-all-grid" id="dacinAllGrid"></div>
+    </section>
+
+    <!-- 8D. LAMPIRAN MEDIA / BANNER -->
+    <section class="edu-card" id="lampiran-banner">
+      <span class="section-tag">Lampiran Media</span>
+      <h2 class="section-heading">Lampiran Media / Banner: Menimbang Bayi Secara Berkala</h2>
+      <p class="section-intro">
+        Ringkasan isi media banner edukasi penimbangan bayi secara berkala.
+      </p>
+
+      <div class="banner-grid">
+        <div class="banner-box">
+          <h3>Tujuan Menimbang Secara Berkala</h3>
+          <ul>
+            <li>Mengetahui status pertumbuhan bayi</li>
+            <li>Deteksi dini gizi</li>
+            <li>Ibu dapat mendapat penyuluhan gizi pertumbuhan bayi</li>
+          </ul>
+        </div>
+        <div class="banner-box">
+          <h3>Kapan Saja Menimbang?</h3>
+          <ul>
+            <li>Rutin secara berkala di Posyandu atau Fasilitas Kesehatan</li>
+            <li>Sesuai jadwal pemeriksaan bayi</li>
+            <li>Setiap kali anak sakit</li>
+          </ul>
+        </div>
+        <div class="banner-box">
+          <h3>Dampak Jika Tidak Ditimbang</h3>
+          <p>
+            Berat badan tidak dipantau, risiko gagal tumbuh (<em>stunting</em>), dan sulit deteksi dini penyakit.
+          </p>
+        </div>
+        <div class="banner-box">
+          <h3>Ingat !!</h3>
+          <p>
+            Berat badan anak tidak naik bisa menjadi tanda masalah kesehatan. Semakin cepat diketahui, semakin cepat ditangani.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8E. KUIS EDUKATIF INTERAKTIF -->
+    <section class="edu-card" id="kuis-edukatif">
+      <span class="section-tag">Kuis Interaktif</span>
+      <h2 class="section-heading">Kuis Edukatif Interaktif</h2>
+      <p class="section-intro">
+        Uji pemahaman Anda mengenai materi penimbangan bayi dan balita secara berkala serta penggunaan dacin.
+      </p>
+
+      <div id="quizContainer"></div>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn-quiz-submit" id="submitQuizBtn">Periksa Jawaban</button>
+        <button type="button" class="btn-quiz-reset" id="resetQuizBtn">Ulangi Kuis</button>
+      </div>
+
+      <div class="quiz-score-box" id="quizScoreBox"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Menimbang Bayi dan Balita Secara Berkala</strong> &bull; SAP Kelompok 14</p>
+    <p>Program Studi D III Keperawatan, Fakultas Ilmu Keperawatan (FIK), Universitas Muhammadiyah Kalimantan Timur (T.A. 2025/2026)</p>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE SCRIPT (DRAWER, 9 DACIN STEPS & QUIZ ENGINE)
+       ===================================================================== -->
+  <script>
+    (function () {
+      /* -------------------------------------------------------------------
+         DRAWER NAVIGATION
+         ------------------------------------------------------------------- */
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      const navDrawer = document.getElementById("navDrawer");
+
+      function openDrawer() {
+        navDrawer.classList.add("is-open");
+        drawerBackdrop.classList.add("is-open");
+        hamburgerBtn.setAttribute("aria-expanded", "true");
+        drawerBackdrop.setAttribute("aria-hidden", "false");
+      }
+
+      window.closeDrawer = function () {
+        navDrawer.classList.remove("is-open");
+        drawerBackdrop.classList.remove("is-open");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+        drawerBackdrop.setAttribute("aria-hidden", "true");
+      };
+
+      hamburgerBtn.addEventListener("click", openDrawer);
+      drawerCloseBtn.addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && navDrawer.classList.contains("is-open")) {
+          closeDrawer();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         9 DACIN STEPS DATA & INTERACTION
+         ------------------------------------------------------------------- */
+      const dacinSteps = [
+        {
+          step: 1,
+          title: "Gantung Dacin & Pasang Tali Pengaman Sejajar Mata",
+          detail: "Gantungkan dacin pada dahan pohon, palang rumah, atau penyangga khusus yang kuat, serta pasang tali pengaman di ujung batangan dacin. Pastikan posisi batang dacin sejajar dengan mata orang yang akan membaca hasil penimbangan."
+        },
+        {
+          step: 2,
+          title: "Periksa Kekuatan Gantungan Dacin",
+          detail: "Periksa apakah dacin sudah tergantung kuat dengan cara menarik dacin kuat-kuat ke bawah demi keselamatan balita."
+        },
+        {
+          step: 3,
+          title: "Geser Bandul Dacin pada Angka Nol",
+          detail: "Geser bandul dacin pada angka nol."
+        },
+        {
+          step: 4,
+          title: "Pasang Sarung / Celana Timbang",
+          detail: "Pasang sarung/celana timbang pada dacin."
+        },
+        {
+          step: 5,
+          title: "Seimbangkan Dacin dengan Kantong Penyeimbang",
+          detail: "Seimbangkan dacin dengan cara menggantungkan kantong (plastik/kain) berisi pasir, beras, atau jagung di ujung batang dacin."
+        },
+        {
+          step: 6,
+          title: "Masukkan Balita ke Dalam Sarung Timbang",
+          detail: "Masukkan balita ke dalam sarung timbang secara perlahan setelah meminimalkan pakaian/asesoris yang dikenakan anak."
+        },
+        {
+          step: 7,
+          title: "Tentukan & Baca Berat Badan di Ujung Pita Geser",
+          detail: "Tentukan berat badan balita dengan menggeser bandul hingga dacin seimbang, lalu baca angka yang terdapat pada ujung pita geser."
+        },
+        {
+          step: 8,
+          title: "Catat Hasil Penimbangan pada Buku KIA / KMS",
+          detail: "Catat hasil penimbangan pada Buku KIA/KMS."
+        },
+        {
+          step: 9,
+          title: "Geser Kembali Bandul ke Nol & Keluarkan Anak",
+          detail: "Geser kembali bandul geser ke angka nol, letakkan batang dacin pada tali pengaman, lalu keluarkan anak dari sarung timbang."
+        }
+      ];
+
+      let currentDacinIdx = 0;
+      const dacinStepPills = document.getElementById("dacinStepPills");
+      const dacinSpotlight = document.getElementById("dacinSpotlight");
+      const dacinProgressLabel = document.getElementById("dacinProgressLabel");
+      const dacinAllGrid = document.getElementById("dacinAllGrid");
+
+      function renderDacin() {
+        const item = dacinSteps[currentDacinIdx];
+        dacinProgressLabel.textContent = `Langkah ${item.step} dari ${dacinSteps.length}`;
+
+        dacinStepPills.innerHTML = dacinSteps.map((s, idx) => `
+          <button
+            type="button"
+            class="dacin-pill-btn ${idx === currentDacinIdx ? "active" : ""}"
+            onclick="selectDacin(${idx})"
+          >
+            L-${s.step}
+          </button>
+        `).join("");
+
+        dacinSpotlight.innerHTML = `
+          <span class="dacin-spotlight-step">Langkah ${item.step} dari 9</span>
+          <h4>${item.title}</h4>
+          <p>${item.detail}</p>
+        `;
+
+        dacinAllGrid.innerHTML = dacinSteps.map((s, idx) => `
+          <button
+            type="button"
+            class="dacin-summary-item ${idx === currentDacinIdx ? "is-current" : ""}"
+            onclick="selectDacin(${idx})"
+          >
+            <strong>Langkah ${s.step}:</strong> ${s.title}
+          </button>
+        `).join("");
+      }
+
+      window.selectDacin = function (idx) {
+        currentDacinIdx = Math.max(0, Math.min(dacinSteps.length - 1, idx));
+        renderDacin();
+      };
+
+      document.getElementById("dacinPrevBtn").addEventListener("click", function () {
+        currentDacinIdx = currentDacinIdx > 0 ? currentDacinIdx - 1 : dacinSteps.length - 1;
+        renderDacin();
+      });
+
+      document.getElementById("dacinNextBtn").addEventListener("click", function () {
+        currentDacinIdx = currentDacinIdx < dacinSteps.length - 1 ? currentDacinIdx + 1 : 0;
+        renderDacin();
+      });
+
+      /* -------------------------------------------------------------------
+         INTERACTIVE EDUCATIONAL QUIZ
+         ------------------------------------------------------------------- */
+      const quizData = [
+        {
+          question: "1. Berapa rentang usia anak yang dipantau melalui penimbangan bayi dan balita secara berkala?",
+          options: [
+            "0-59 bulan (sejak lahir hingga usia 5 tahun)",
+            "6-12 bulan saja",
+            "12-36 bulan saja",
+            "24-72 bulan"
+          ],
+          correct: 0,
+          rationale: "Penimbangan bayi dan balita secara berkala dilakukan pada anak usia 0-59 bulan (5 tahun)."
+        },
+        {
+          question: "2. Berapa frekuensi waktu penimbangan bayi dan balita yang dianjurkan secara rutin?",
+          options: [
+            "Setiap 3 bulan sekali",
+            "Setiap bulan (1 bulan sekali) di Posyandu atau fasilitas kesehatan",
+            "Setiap 6 bulan sekali",
+            "Hanya ketika anak sedang sakit"
+          ],
+          correct: 1,
+          rationale: "Bayi dan balita dianjurkan dipantau pertumbuhannya secara rutin setiap bulan (1 bulan sekali) di Posyandu atau fasilitas pelayanan kesehatan."
+        },
+        {
+          question: "3. Media pencatatan utama untuk memantau grafik pertumbuhan hasil penimbangan adalah...",
+          options: [
+            "Buku KIA atau Kartu Menuju Sehat (KMS)",
+            "Buku tabungan anak",
+            "Kartu identitas keluarga",
+            "Catatan imunisasi sekolah"
+          ],
+          correct: 0,
+          rationale: "Hasil penimbangan dicatat dan dipantau melalui grafik pada Buku KIA atau Kartu Menuju Sehat (KMS)."
+        },
+        {
+          question: "4. Bagaimana cara menyeimbangkan dacin setelah sarung/celana timbang terpasang?",
+          options: [
+            "Menggantungkan kantong (plastik/kain) berisi pasir, beras, atau jagung di ujung batang dacin",
+            "Menurunkan batang dacin ke lantai",
+            "Melepas tali pengaman gantungan",
+            "Membaca skala sebelum bandul digeser ke nol"
+          ],
+          correct: 0,
+          rationale: "Pada Langkah 5 penggunaan dacin, dacin diseimbangkan dengan menggantungkan kantong (plastik/kain) berisi pasir, beras, atau jagung di ujung batang dacin."
+        },
+        {
+          question: "5. Pada bagian manakah angka berat badan dibaca saat menimbang balita dengan dacin?",
+          options: [
+            "Pada ujung pita geser setelah bandul digeser hingga dacin seimbang",
+            "Pada tali pengaman di ujung gantungan",
+            "Pada kantong berisi pasir atau beras",
+            "Pada pengait sarung timbang"
+          ],
+          correct: 0,
+          rationale: "Pada Langkah 7, berat badan ditentukan dengan menggeser bandul hingga dacin seimbang, lalu membaca angka yang terdapat pada ujung pita geser."
+        },
+        {
+          question: "6. Apa yang harus dilakukan apabila berat badan anak tidak naik atau mengalami penurunan?",
+          options: [
+            "Mengkonsultasikan kepada kader atau tenaga kesehatan untuk pemantauan, konseling gizi/pola asuh, atau rujukan medis tepat waktu",
+            "Menghentikan kunjungan rutin ke Posyandu",
+            "Menunggu hingga anak berusia 5 tahun",
+            "Mengurangi asupan makan harian anak"
+          ],
+          correct: 0,
+          rationale: "Apabila berat badan tidak naik atau menurun, segera konsultasikan kepada kader atau tenaga kesehatan agar dapat dilakukan evaluasi, bimbingan gizi, atau rujukan tepat waktu."
+        }
+      ];
+
+      const quizContainer = document.getElementById("quizContainer");
+      const quizScoreBox = document.getElementById("quizScoreBox");
+
+      function renderQuiz() {
+        quizContainer.innerHTML = quizData.map((q, qIndex) => `
+          <div class="quiz-card-item">
+            <p class="quiz-q-text">${q.question}</p>
+            <div class="quiz-options">
+              ${q.options.map((opt, oIndex) => `
+                <label class="quiz-option-label">
+                  <input type="radio" name="promkes_quiz_${qIndex}" value="${oIndex}" />
+                  <span>${opt}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="quiz-feedback" id="quizFeedback_${qIndex}"></div>
+          </div>
+        `).join("");
+        quizScoreBox.classList.remove("is-visible");
+        quizScoreBox.innerHTML = "";
+      }
+
+      document.getElementById("submitQuizBtn").addEventListener("click", function () {
+        let correctCount = 0;
+
+        quizData.forEach((q, qIndex) => {
+          const selected = document.querySelector(`input[name="promkes_quiz_${qIndex}"]:checked`);
+          const fb = document.getElementById(`quizFeedback_${qIndex}`);
+          fb.classList.add("is-visible");
+
+          if (selected && parseInt(selected.value, 10) === q.correct) {
+            correctCount++;
+            fb.className = "quiz-feedback is-visible correct";
+            fb.innerHTML = `<strong>Benar!</strong> ${q.rationale}`;
+          } else {
+            fb.className = "quiz-feedback is-visible incorrect";
+            fb.innerHTML = `<strong>Belum tepat.</strong> Jawaban benar: <em>${q.options[q.correct]}</em>. ${q.rationale}`;
+          }
+        });
+
+        const scorePct = Math.round((correctCount / quizData.length) * 100);
+        quizScoreBox.classList.add("is-visible");
+        quizScoreBox.innerHTML = `
+          <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-ink); margin-bottom: 4px;">
+            Skor Anda: ${correctCount} / ${quizData.length} (${scorePct}%)
+          </div>
+          <div style="font-size: 0.9rem; color: var(--text-main);">
+            ${scorePct >= 80
+              ? "Bagus sekali! Pemahaman Anda mengenai penimbangan bayi dan balita secara berkala serta penggunaan dacin sudah sangat baik."
+              : "Silakan pelajari kembali uraian materi dan 9 langkah penggunaan dacin di atas untuk memperkuat pemahaman Anda."}
+          </div>
+        `;
+      });
+
+      document.getElementById("resetQuizBtn").addEventListener("click", renderQuiz);
+
+      renderDacin();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
